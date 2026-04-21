@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}发布商品 - 闲置集市{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <h1>发布闲置</h1>
+  <form class="form" method="post">
+    <label>标题</label>
+    <input type="text" name="title" placeholder="例如：9成新 iPad mini 6" required />
+
+    <label>描述</label>
+    <textarea name="description" rows="5" placeholder="描述商品成色、配件、购买时间等" required></textarea>
+
+    <label>价格（元）</label>
+    <input type="number" name="price" min="0.01" step="0.01" required />
+
+    <label>分类</label>
+    <input type="text" name="category" placeholder="例如：数码 / 家具 / 图书" />
+
+    <label>成色</label>
+    <select name="condition">
+      <option value="全新">全新</option>
+      <option value="九成新" selected>九成新</option>
+      <option value="八成新">八成新</option>
+      <option value="七成新及以下">七成新及以下</option>
+    </select>
+
+    <label>所在地</label>
+    <input type="text" name="location" placeholder="例如：上海浦东 / 广州天河" />
+
+    <button type="submit">立即发布</button>
+  </form>
+</div>
+{% endblock %}

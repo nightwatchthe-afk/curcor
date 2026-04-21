@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>我的商品管理</h2>
+  {% if my_listings %}
+    <div class="listing-grid">
+      {% for item in my_listings %}
+        <article class="listing-card">
+          <div class="meta-row">
+            <span class="badge">{{ item.category }}</span>
+            <span class="status">{{ listing_status_text.get(item.status, item.status) }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p class="price">¥ {{ '%.2f'|format(item.price) }}</p>
+          <p class="desc">{{ item.description[:80] }}{% if item.description|length > 80 %}...{% endif %}</p>
+          <div class="footer-row">
+            <span>{{ item.location }}</span>
+            <a href="{{ url_for('listing_detail', listing_id=item.id) }}">查看详情</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>你还没有发布商品，快去上架第一件吧。</p>
+    <a class="btn btn-primary" href="{{ url_for('publish_listing') }}">立即发布</a>
+  {% endif %}
+</section>
+{% endblock %}

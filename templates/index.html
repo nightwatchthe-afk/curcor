@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}首页 - Curcor 二手市场{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>发现好物</h2>
+  <form method="get" class="grid-form">
+    <label>
+      关键词
+      <input type="text" name="q" value="{{ selected.q }}" placeholder="搜索标题/描述/城市" />
+    </label>
+    <label>
+      分类
+      <select name="category">
+        <option value="">全部</option>
+        {% for category in categories %}
+        <option value="{{ category }}" {% if selected.category == category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      成色
+      <select name="condition">
+        <option value="">全部</option>
+        <option value="全新" {% if selected.condition == "全新" %}selected{% endif %}>全新</option>
+        <option value="九成新" {% if selected.condition == "九成新" %}selected{% endif %}>九成新</option>
+        <option value="八成新" {% if selected.condition == "八成新" %}selected{% endif %}>八成新</option>
+        <option value="七成新及以下" {% if selected.condition == "七成新及以下" %}selected{% endif %}>七成新及以下</option>
+      </select>
+    </label>
+    <label>
+      最低价
+      <input type="number" name="min_price" step="0.01" value="{{ request.args.get('min_price', '') }}" />
+    </label>
+    <label>
+      最高价
+      <input type="number" name="max_price" step="0.01" value="{{ request.args.get('max_price', '') }}" />
+    </label>
+    <div class="actions">
+      <button type="submit">筛选</button>
+      <a href="{{ url_for('index') }}" class="btn secondary">重置</a>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>最新在售商品</h2>
+  {% if listings %}
+  <div class="listings">
+    {% for listing in listings %}
+    <a href="{{ url_for('listing_detail', listing_id=listing.id) }}" class="listing-item">
+      <div>
+        <h3>{{ listing.title }}</h3>
+        <p class="meta">{{ listing.category }} · {{ listing.condition }} · {{ listing.location }}</p>
+        <p>{{ listing.description[:80] }}{% if listing.description|length > 80 %}...{% endif %}</p>
+      </div>
+      <div class="price">¥{{ "%.2f"|format(listing.price) }}</div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>暂无符合条件的商品，试试调整筛选条件。</p>
+  {% endif %}
+</div>
+{% endblock %}

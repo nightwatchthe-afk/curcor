@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}闲置集市{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="logo" href="{{ url_for('index') }}">闲置集市</a>
+            <nav>
+                <a href="{{ url_for('index') }}">首页</a>
+                {% if current_user %}
+                    <a href="{{ url_for('publish_listing') }}">发布商品</a>
+                    <a href="{{ url_for('conversations') }}">消息</a>
+                    <a href="{{ url_for('orders') }}">订单</a>
+                    <a href="{{ url_for('dashboard') }}">我的商品</a>
+                    <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+                        <button type="submit" class="btn-link">退出 ({{ current_user.nickname }})</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}">登录</a>
+                    <a href="{{ url_for('register') }}">注册</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content">
+        {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
