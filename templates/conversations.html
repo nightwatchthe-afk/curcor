@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>我的会话</h1>
+
+{% if conversations %}
+<div class="grid">
+  {% for chat in conversations %}
+  {% set latest = latest_message_map.get(chat.id) %}
+  <article class="card">
+    <h2>{{ chat.listing.title }}</h2>
+    <p>
+      {% if current_user.id == chat.seller_id %}
+      买家：{{ chat.buyer.nickname }}
+      {% else %}
+      卖家：{{ chat.seller.nickname }}
+      {% endif %}
+    </p>
+    <p class="muted">
+      {% if latest %}
+      最新消息：{{ latest.content[:80] }}{% if latest.content|length > 80 %}...{% endif %}
+      {% else %}
+      暂无消息
+      {% endif %}
+    </p>
+    <a class="btn btn-secondary" href="{{ url_for('conversation_detail', conversation_id=chat.id) }}">进入会话</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">暂无会话，去逛逛商品吧。</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}登录 - 闲置集市{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <h2>登录账号</h2>
+  <form method="post" class="form-grid">
+    <label>
+      用户名
+      <input type="text" name="username" placeholder="请输入用户名" required />
+    </label>
+    <label>
+      密码
+      <input type="password" name="password" placeholder="请输入密码" required />
+    </label>
+    <button type="submit">登录</button>
+  </form>
+</section>
+{% endblock %}

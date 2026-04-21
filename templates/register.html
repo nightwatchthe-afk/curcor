@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card narrow">
+  <h2>注册账号</h2>
+  <form method="post" class="form-grid">
+    <label>用户名（英文/数字）</label>
+    <input type="text" name="username" required />
+
+    <label>昵称</label>
+    <input type="text" name="nickname" required />
+
+    <label>密码</label>
+    <input type="password" name="password" required />
+
+    <button type="submit">立即注册</button>
+  </form>
+</div>
+{% endblock %}
